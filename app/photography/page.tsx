@@ -12,9 +12,8 @@ export const metadata: Metadata = {
 export default async function PhotographyPage() {
   const photos = await getAllPhotos()
 
-  const polaroids = photos.map(({ filename, dateTaken, location }) => ({
+  const polaroids = photos.map(({ filename, location }) => ({
     src: `/drone/${filename}`,
-    dateTaken,
     location,
   }))
 

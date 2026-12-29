@@ -1,5 +1,4 @@
 import { glob } from 'fast-glob'
-import { open } from 'node:fs/promises'
 import { mixPhotos } from './mix-photos'
 import { getPhotoLocation } from './photo-locations'
 
@@ -27,26 +26,6 @@ export interface PhotoWithSlug extends Photo {
 //   }
 // }
 
-async function getDateTaken(filename: string) {
-  const file = await open(`./public/drone/${filename}`)
-
-  try {
-    const { buffer, bytesRead } = await file.read(
-      Buffer.alloc(65536),
-      0,
-      65536,
-      0,
-    )
-    const match = buffer
-      .toString('latin1', 0, bytesRead)
-      .match(/(20\d\d):(\d\d):(\d\d) \d\d:\d\d:\d\d/)
-
-    return match ? `${match[1]}-${match[2]}-${match[3]}` : null
-  } finally {
-    await file.close()
-  }
-}
-
 export async function getAllPhotos() {
   const photoFilenames = await glob('*', {
     cwd: './public/drone',
@@ -54,13 +33,10 @@ export async function getAllPhotos() {
 
   // const photos = await Promise.all(photoFilenames.map(importPhoto))
 
-  const photos = await Promise.all(
-    photoFilenames.map(async (filename) => ({
-      filename,
-      dateTaken: await getDateTaken(filename),
-      location: getPhotoLocation(filename),
-    })),
-  )
+  const photos = photoFilenames.map((filename) => ({
+    filename,
+    location: getPhotoLocation(filename),
+  }))
 
   return mixPhotos(photos)
 }

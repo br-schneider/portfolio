@@ -1,6 +1,5 @@
 'use client'
 
-import { formatMonth } from '@/lib/formatDate'
 import { cn } from '@/lib/utils'
 import Image, { type StaticImageData } from 'next/image'
 import { type CSSProperties, useState } from 'react'
@@ -9,7 +8,6 @@ export function Polaroid({
   src,
   alt,
   caption,
-  dateTaken,
   tilt,
   sizes,
   preload,
@@ -18,7 +16,6 @@ export function Polaroid({
   src: string | StaticImageData
   alt: string
   caption?: string | null
-  dateTaken?: string | null
   tilt: string
   sizes: string
   preload?: boolean
@@ -45,11 +42,6 @@ export function Polaroid({
         </div>
         <figcaption className="polaroid-caption">
           {caption && <p>{caption}</p>}
-          {dateTaken && (
-            <time className="polaroid-date" dateTime={dateTaken}>
-              {formatMonth(dateTaken)}
-            </time>
-          )}
         </figcaption>
       </div>
     </figure>

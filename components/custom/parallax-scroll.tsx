@@ -1,26 +1,15 @@
 'use client'
 
 import { Polaroid } from '@/components/custom/polaroid'
-import { formatDate } from '@/lib/formatDate'
 import { cn } from '@/lib/utils'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 type ScrollPhoto = {
   src: string
-  dateTaken: string | null
   location: string | null
 }
 
 const tilts = ['-1.6deg', '1.1deg', '-0.5deg', '1.8deg', '-1.2deg', '0.6deg']
-
-function getAltText({ dateTaken, location }: ScrollPhoto) {
-  return [
-    location ? `Photo of ${location}` : 'Photo',
-    dateTaken && formatDate(dateTaken),
-  ]
-    .filter(Boolean)
-    .join(', ')
-}
 
 export const ParallaxScroll = ({
   photos,
@@ -50,9 +39,8 @@ export const ParallaxScroll = ({
             <motion.div key={photo.src} style={{ y }}>
               <Polaroid
                 src={photo.src}
-                alt={getAltText(photo)}
+                alt={photo.location ? `Photo of ${photo.location}` : 'Photo'}
                 caption={photo.location}
-                dateTaken={photo.dateTaken}
                 tilt={tilts[(offset + index) % tilts.length]}
                 sizes="(min-width: 640px) 340px, 120vw"
               />

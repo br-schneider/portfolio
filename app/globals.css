@@ -170,9 +170,6 @@
   line-height: 0.85;
   opacity: 0.85;
 }
-.polaroid-date {
-  font-size: 8cqw;
-}
 @media (prefers-reduced-motion: no-preference) {
   .polaroid {
     transition:
