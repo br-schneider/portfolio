@@ -33,7 +33,8 @@ const snapshots = [
   },
   {
     src: blackTieImage,
-    alt: `${profile.givenName} in a tuxedo and sunglasses, next to someone in a red dress by a lake`,
+    alt: `${profile.givenName} in a tuxedo and sunglasses, next to Maddie in a red dress by a lake`,
+    caption: 'Maddie',
     tilt: '-1.5deg',
     position: 'sm:translate-y-3',
   },
