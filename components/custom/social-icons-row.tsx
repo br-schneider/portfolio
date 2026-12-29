@@ -53,7 +53,7 @@ export default function SocialIconsRow() {
         <LinkedInIcon className="h-5 w-5 fill-current" />
       </Link>
       <Link
-        href="mailto:brett.c.schneider@gmail.com"
+        href={`mailto:${profile.email}`}
         aria-label="Send email"
         className={iconLink}
       >

@@ -1,6 +1,7 @@
 'use client'
 
 import { ContainerInner, ContainerOuter } from '@/components/tailwind/container'
+import { pages } from '@/lib/pages'
 import Link from 'next/link'
 
 function NavLink({
@@ -29,11 +30,11 @@ export function Footer() {
           <ContainerInner>
             <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
               <div className="flex flex-wrap justify-center gap-6 text-sm">
-                <NavLink href="/about">About</NavLink>
-                <NavLink href="/articles">Articles</NavLink>
-                <NavLink href="/software">Software</NavLink>
-                <NavLink href="/photography">Photos</NavLink>
-                <NavLink href="/uses">Uses</NavLink>
+                {pages.map((page) => (
+                  <NavLink key={page.path} href={page.path}>
+                    {page.label}
+                  </NavLink>
+                ))}
               </div>
               <p className="text-sm text-muted-foreground">
                 &copy; {new Date().getFullYear()} Brett Schneider

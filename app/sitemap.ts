@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '../lib/articles'
+import { pages } from '../lib/pages'
+import { profile } from '../lib/profile'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await getAllArticles()
@@ -7,46 +9,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: 'https://bretts.dev',
+      url: profile.siteUrl,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
     },
-    {
-      url: 'https://bretts.dev/about',
+    ...pages.map((page) => ({
+      url: `${profile.siteUrl}${page.path}`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://bretts.dev/articles',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: 'https://bretts.dev/software',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://bretts.dev/photography',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://bretts.dev/uses',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+    })),
   ]
 
   // Dynamic article pages
   const articlePages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `https://bretts.dev/articles/${article.slug}`,
+    url: `${profile.siteUrl}/articles/${article.slug}`,
     lastModified: new Date(article.date),
     changeFrequency: 'monthly' as const,
     priority: 0.8,

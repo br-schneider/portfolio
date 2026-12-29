@@ -1,6 +1,7 @@
 'use client'
 
 import { Container } from '@/components/tailwind/container'
+import { pages } from '@/lib/pages'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useTheme } from 'next-themes'
@@ -176,11 +177,11 @@ export function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-6 text-sm md:flex">
-            <NavLink href="/about">About</NavLink>
-            <NavLink href="/articles">Articles</NavLink>
-            <NavLink href="/software">Software</NavLink>
-            <NavLink href="/photography">Photos</NavLink>
-            <NavLink href="/uses">Uses</NavLink>
+            {pages.map((page) => (
+              <NavLink key={page.path} href={page.path}>
+                {page.label}
+              </NavLink>
+            ))}
             <ThemeToggle />
           </nav>
 
@@ -234,21 +235,15 @@ export function Header() {
                 aria-label="Mobile navigation"
                 className="flex flex-col py-2 text-sm [&>a]:flex [&>a]:min-h-11 [&>a]:items-center"
               >
-                <NavLink href="/about" onClick={closeMenuForNavigation}>
-                  About
-                </NavLink>
-                <NavLink href="/articles" onClick={closeMenuForNavigation}>
-                  Articles
-                </NavLink>
-                <NavLink href="/software" onClick={closeMenuForNavigation}>
-                  Software
-                </NavLink>
-                <NavLink href="/photography" onClick={closeMenuForNavigation}>
-                  Photos
-                </NavLink>
-                <NavLink href="/uses" onClick={closeMenuForNavigation}>
-                  Uses
-                </NavLink>
+                {pages.map((page) => (
+                  <NavLink
+                    key={page.path}
+                    href={page.path}
+                    onClick={closeMenuForNavigation}
+                  >
+                    {page.label}
+                  </NavLink>
+                ))}
               </nav>
             </Container>
           </motion.div>

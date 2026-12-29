@@ -1,6 +1,7 @@
 import { createDocument } from '@mixmark-io/domino'
 import assert from 'assert'
 import { Feed } from 'feed'
+import { profile } from '@/lib/profile'
 
 export async function GET(req: Request) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
@@ -10,8 +11,8 @@ export async function GET(req: Request) {
   }
 
   const author = {
-    name: 'Brett Schneider',
-    email: 'brett.c.schneider@gmail.com',
+    name: profile.name,
+    email: profile.email,
   }
 
   const feed = new Feed({

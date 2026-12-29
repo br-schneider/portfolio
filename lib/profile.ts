@@ -2,6 +2,7 @@ export const profile = {
   name: 'Brett Schneider',
   givenName: 'Brett',
   siteUrl: 'https://bretts.dev',
+  email: 'brett.c.schneider@gmail.com',
   title: 'CTO',
   fullTitle: 'Chief Technology Officer',
   company: {
