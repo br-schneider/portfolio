@@ -68,7 +68,10 @@ export default async function Projects() {
   const stats = new Map([['SelfPing', { value: '$1.4K', label: 'ARR' }]])
   if (lifetimeDownloads !== null) {
     stats.set('nextjs-nav-guard', {
-      value: lifetimeDownloads.toLocaleString('en-US'),
+      value: lifetimeDownloads.toLocaleString('en-US', {
+        notation: 'compact',
+        maximumFractionDigits: 1,
+      }),
       label: 'Downloads',
     })
   }
