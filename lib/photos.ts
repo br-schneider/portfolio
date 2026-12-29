@@ -1,5 +1,6 @@
 import { glob } from 'fast-glob'
 import { open } from 'node:fs/promises'
+import { getPhotoLocation } from './photo-locations'
 
 export interface Photo {
   title: string
@@ -56,6 +57,7 @@ export async function getAllPhotos() {
     photoFilenames.map(async (filename) => ({
       filename,
       dateTaken: await getDateTaken(filename),
+      location: getPhotoLocation(filename),
     })),
   )
 }

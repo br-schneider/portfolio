@@ -158,14 +158,20 @@
 }
 .polaroid-caption {
   display: flex;
-  height: 21cqw;
+  height: 24cqw;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1cqw;
   color: #2b3140;
+  white-space: nowrap;
   font-family: var(--font-handwriting), cursive;
   font-size: 11cqw;
-  line-height: 1;
+  line-height: 0.85;
   opacity: 0.85;
+}
+.polaroid-date {
+  font-size: 8cqw;
 }
 @media (prefers-reduced-motion: no-preference) {
   .polaroid {
