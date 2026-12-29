@@ -24,7 +24,7 @@ function htmlToMarkdown(html: string): string {
   const source = createDocument(html)
   Array.from(
     source.querySelectorAll(
-      'script, style, noscript, svg, button, link[rel="preload"], [data-demo]',
+      'script, style, noscript, svg, button, link[rel="preload"], [data-demo], [aria-hidden="true"]',
     ),
   ).forEach((element) => element.remove())
   const document = createDocument(source.documentElement.outerHTML)

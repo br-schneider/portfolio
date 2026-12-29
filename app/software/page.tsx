@@ -6,8 +6,8 @@ import { type ReactNode } from 'react'
 import { FarsideDemo } from '@/components/custom/demos/farside-demo'
 import { NavGuardDemo } from '@/components/custom/demos/nav-guard-demo'
 import { SelfPingDemo } from '@/components/custom/demos/selfping-demo'
+import { ProjectStat } from '@/components/custom/project-stat'
 import { SimpleLayout } from '@/components/tailwind/simple-layout'
-import { Badge } from '@/components/ui/badge'
 import { personalProjects } from '@/lib/profile'
 
 export const revalidate = 86400
@@ -65,6 +65,13 @@ export const metadata: Metadata = {
 
 export default async function Projects() {
   const lifetimeDownloads = await getLifetimeDownloads()
+  const stats = new Map([['SelfPing', { value: '$1.4K', label: 'ARR' }]])
+  if (lifetimeDownloads !== null) {
+    stats.set('nextjs-nav-guard', {
+      value: lifetimeDownloads.toLocaleString('en-US'),
+      label: 'Downloads',
+    })
+  }
 
   return (
     <SimpleLayout
@@ -72,60 +79,44 @@ export default async function Projects() {
       intro="Whenever I have a problem, I try to solve it with software. I try to make all my personal software free to use and if not free, priced to cover the cost of its underlying infrastructure."
     >
       <div className="flex flex-col gap-8">
-        {personalProjects.map((project) => (
-          <section
-            key={project.name}
-            className="bg-tray ring-border/60 rounded-2xl p-1 ring-1"
-          >
-            <div
-              data-demo
-              className="bg-card ring-border/60 rounded-xl shadow-xs ring-1"
+        {personalProjects.map((project) => {
+          const stat = stats.get(project.name)
+          return (
+            <section
+              key={project.name}
+              className="bg-tray ring-border/60 relative rounded-2xl p-1 ring-1"
             >
-              {demos[project.name]}
-            </div>
-            <Link
-              href={project.href}
-              target="_blank"
-              className="group focus-visible:outline-ring block rounded-xl px-4 pt-4 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div
+                data-demo
+                className="bg-card ring-border/60 rounded-xl shadow-xs ring-1"
+              >
+                {demos[project.name]}
+              </div>
+              <Link
+                href={project.href}
+                target="_blank"
+                className="group focus-visible:outline-ring block rounded-xl px-4 pt-4 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <h2 className="text-foreground text-sm font-medium">
                     {project.name}
                   </h2>
-                  {project.name === 'nextjs-nav-guard' &&
-                    lifetimeDownloads !== null && (
-                      <Badge
-                        variant="subtle"
-                        title={`${lifetimeDownloads.toLocaleString('en-US')} lifetime downloads on npm`}
-                        aria-label={`${lifetimeDownloads.toLocaleString('en-US')} lifetime downloads on npm`}
-                      >
-                        <span className="tabular-nums">
-                          {lifetimeDownloads.toLocaleString('en-US', {
-                            notation: 'compact',
-                            maximumFractionDigits: 1,
-                          })}
-                        </span>
-                        <span className="text-muted-foreground font-normal">
-                          downloads
-                        </span>
-                      </Badge>
-                    )}
+                  <span className="text-muted-foreground group-hover:text-foreground inline-flex flex-none items-center gap-1 text-xs transition-colors">
+                    {project.label}
+                    <ArrowUpRight
+                      className="size-3 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </div>
-                <span className="text-muted-foreground group-hover:text-foreground inline-flex flex-none items-center gap-1 text-xs transition-colors">
-                  {project.label}
-                  <ArrowUpRight
-                    className="size-3 shrink-0"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-              <p className="text-muted-foreground mt-1 text-sm text-pretty">
-                {project.description}
-              </p>
-            </Link>
-          </section>
-        ))}
+                <p className="text-muted-foreground mt-1 text-sm text-pretty">
+                  {project.description}
+                </p>
+              </Link>
+              {stat && <ProjectStat {...stat} />}
+            </section>
+          )
+        })}
       </div>
     </SimpleLayout>
   )
