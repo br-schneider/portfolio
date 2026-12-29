@@ -10,11 +10,11 @@ export async function SoftwareList() {
 
   return (
     <Tray
-      title="Software"
+      title="Personal software"
       action={
         <Link
           href="/software"
-          aria-label="View all software"
+          aria-label="View all personal software"
           className={trayActionClassName}
         >
           View all
