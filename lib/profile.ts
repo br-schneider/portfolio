@@ -61,6 +61,13 @@ export const career = [
 
 export const personalProjects = [
   {
+    name: 'Farside',
+    description:
+      "I use Apple's Screen Sharing app every day to get into my Mac mini, and it falls apart when Wi-Fi drops packets. So I built my own, partly in Blood. At 2% packet loss it runs at about 119 frames per second, compared to about 23 for Apple's app. It is an early version, but it is free and open source.",
+    href: 'https://github.com/br-schneider/farside',
+    label: 'view on GitHub',
+  },
+  {
     name: 'nextjs-nav-guard',
     description:
       'The original next-navigation-guard package was abandoned and broke on newer versions of Next.js. I forked it, fixed the runtime crashes, removed the deprecated Pages Router support, and have been maintaining it since. It gives you a simple hook to prevent users from navigating away from unsaved changes.',
