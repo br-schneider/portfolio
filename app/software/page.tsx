@@ -1,11 +1,21 @@
 import { type Metadata } from 'next'
 import Link from 'next/link'
+import { type ReactNode } from 'react'
 
+import { FarsideDemo } from '@/components/custom/demos/farside-demo'
+import { NavGuardDemo } from '@/components/custom/demos/nav-guard-demo'
+import { SelfPingDemo } from '@/components/custom/demos/selfping-demo'
 import { SimpleLayout } from '@/components/tailwind/simple-layout'
 import { Badge } from '@/components/ui/badge'
 import { personalProjects } from '@/lib/profile'
 
 export const revalidate = 86400
+
+const demos: Record<string, ReactNode> = {
+  Farside: <FarsideDemo />,
+  'nextjs-nav-guard': <NavGuardDemo />,
+  SelfPing: <SelfPingDemo />,
+}
 
 async function getLifetimeDownloads() {
   const today = new Date().toISOString().slice(0, 10)
@@ -60,46 +70,56 @@ export default async function Projects() {
       title="Personal Software."
       intro="Whenever I have a problem, I try to solve it with software. I try to make all my personal software free to use and if not free, priced to cover the cost of its underlying infrastructure."
     >
-      <div className="-my-2 flex flex-col gap-4">
+      <div className="flex flex-col gap-8">
         {personalProjects.map((project) => (
-          <Link
+          <section
             key={project.name}
-            href={project.href}
-            target="_blank"
-            className="group hover:bg-accent focus-visible:outline-ring -mx-2 block rounded-lg p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-tray ring-border/60 rounded-2xl p-1 ring-1"
           >
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h2 className="text-foreground text-sm font-medium">
-                  {project.name}
-                </h2>
-                {project.name === 'nextjs-nav-guard' &&
-                  lifetimeDownloads !== null && (
-                    <Badge
-                      variant="subtle"
-                      title={`${lifetimeDownloads.toLocaleString('en-US')} lifetime downloads on npm`}
-                      aria-label={`${lifetimeDownloads.toLocaleString('en-US')} lifetime downloads on npm`}
-                    >
-                      <span className="tabular-nums">
-                        {lifetimeDownloads.toLocaleString('en-US', {
-                          notation: 'compact',
-                          maximumFractionDigits: 1,
-                        })}
-                      </span>
-                      <span className="text-muted-foreground font-normal">
-                        downloads
-                      </span>
-                    </Badge>
-                  )}
-              </div>
-              <span className="text-muted-foreground group-hover:text-foreground flex-none text-xs transition-colors">
-                {project.label} ↗
-              </span>
+            <div
+              data-demo
+              className="bg-card ring-border/60 rounded-xl shadow-xs ring-1"
+            >
+              {demos[project.name]}
             </div>
-            <p className="text-muted-foreground mt-1 text-sm text-pretty">
-              {project.description}
-            </p>
-          </Link>
+            <Link
+              href={project.href}
+              target="_blank"
+              className="group focus-visible:outline-ring block rounded-xl px-4 pt-4 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <h2 className="text-foreground text-sm font-medium">
+                    {project.name}
+                  </h2>
+                  {project.name === 'nextjs-nav-guard' &&
+                    lifetimeDownloads !== null && (
+                      <Badge
+                        variant="subtle"
+                        title={`${lifetimeDownloads.toLocaleString('en-US')} lifetime downloads on npm`}
+                        aria-label={`${lifetimeDownloads.toLocaleString('en-US')} lifetime downloads on npm`}
+                      >
+                        <span className="tabular-nums">
+                          {lifetimeDownloads.toLocaleString('en-US', {
+                            notation: 'compact',
+                            maximumFractionDigits: 1,
+                          })}
+                        </span>
+                        <span className="text-muted-foreground font-normal">
+                          downloads
+                        </span>
+                      </Badge>
+                    )}
+                </div>
+                <span className="text-muted-foreground group-hover:text-foreground flex-none text-xs transition-colors">
+                  {project.label} ↗
+                </span>
+              </div>
+              <p className="text-muted-foreground mt-1 text-sm text-pretty">
+                {project.description}
+              </p>
+            </Link>
+          </section>
         ))}
       </div>
     </SimpleLayout>

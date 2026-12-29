@@ -23,7 +23,7 @@ function htmlToMarkdown(html: string): string {
   const document = createDocument(html)
   Array.from(
     document.querySelectorAll(
-      'script, style, noscript, svg, link[rel="preload"]',
+      'script, style, noscript, svg, link[rel="preload"], [data-demo]',
     ),
   ).forEach((element) => element.remove())
   Array.from(document.querySelectorAll('img')).forEach((image) => {
