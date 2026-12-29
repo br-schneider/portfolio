@@ -1,6 +1,6 @@
-import Link from 'next/link'
-import Image from 'next/image'
+import { LogoTile } from '@/components/custom/logo-tile'
 import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
 
 export function Tool({
   title,
@@ -19,23 +19,9 @@ export function Tool({
         href={href}
         className="group hover:bg-accent focus-visible:outline-ring -mx-2 flex items-start gap-3 rounded-lg p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <span className="text-foreground bg-card mt-0.5 flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border">
-          {logo.endsWith('.png') ? (
-            <Image
-              src={logo}
-              alt=""
-              width={32}
-              height={32}
-              className="size-8 object-contain grayscale"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="size-[18px] bg-current [mask-size:contain] [mask-position:center] [mask-repeat:no-repeat]"
-              style={{ maskImage: `url(${logo})` }}
-            />
-          )}
-        </span>
+        <div className="mt-0.5">
+          <LogoTile logo={logo} />
+        </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-foreground text-sm font-medium">{title}</h3>
