@@ -1,6 +1,7 @@
 'use client'
 
 import { LogoTile } from '@/components/custom/logo-tile'
+import { Tray } from '@/components/custom/tray'
 import { career } from '@/lib/profile'
 import Link from 'next/link'
 
@@ -18,30 +19,31 @@ export default function Resume() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-foreground text-sm font-medium">Work</h2>
+    <Tray
+      title="Work"
+      action={
         <button
           onClick={handleDownload}
           className="text-muted-foreground hover:text-foreground text-xs transition-colors"
         >
           Resume &darr;
         </button>
-      </div>
-      <ol className="-my-2">
+      }
+    >
+      <ol className="bg-card rounded-xl border p-1 shadow-xs">
         {career.map((role) => (
           <li key={role.company}>
             <Link
               href={`${role.url}?utm_source=bretts.dev`}
-              className="hover:bg-accent focus-visible:outline-ring -mx-2 flex items-center gap-3 rounded-lg p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="hover:bg-accent focus-visible:outline-ring flex items-center gap-3 rounded-[0.5rem] px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <LogoTile logo={role.logo} />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="text-foreground text-sm/5 font-medium">
                     {role.company}
                   </span>
-                  <span className="text-muted-foreground text-sm/5 tabular-nums">
+                  <span className="text-muted-foreground shrink-0 text-sm/5 tabular-nums">
                     {role.start} - {role.end}
                   </span>
                 </div>
@@ -51,6 +53,6 @@ export default function Resume() {
           </li>
         ))}
       </ol>
-    </div>
+    </Tray>
   )
 }

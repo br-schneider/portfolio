@@ -1,6 +1,7 @@
 import Article from '@/components/custom/article'
 import Resume from '@/components/custom/resume'
 import SocialIconsRow from '@/components/custom/social-icons-row'
+import { Tray } from '@/components/custom/tray'
 import { Container } from '@/components/tailwind/container'
 import { getAllArticles } from '@/lib/articles'
 import { profile } from '@/lib/profile'
@@ -34,13 +35,32 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-16">
-          {displayedArticles.map((article) => (
-            <Article key={article.slug} article={article} />
-          ))}
+        <div className="mt-14">
+          <Tray
+            title="Articles"
+            action={
+              <Link
+                href="/articles"
+                aria-label="View all articles"
+                className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+              >
+                View all &rarr;
+              </Link>
+            }
+          >
+            <div className="flex flex-col gap-1">
+              {displayedArticles.map((article) => (
+                <Article
+                  key={article.slug}
+                  article={article}
+                  headingLevel="h3"
+                />
+              ))}
+            </div>
+          </Tray>
         </div>
 
-        <div className="mt-14">
+        <div className="mt-6">
           <Resume />
         </div>
       </div>

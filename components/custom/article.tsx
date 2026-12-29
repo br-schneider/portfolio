@@ -1,37 +1,35 @@
-import { formatDate } from '@/lib/formatDate'
+import { type ArticleWithSlug } from '@/lib/articles'
+import { formatMonth } from '@/lib/formatDate'
 import Link from 'next/link'
 
 export default function Article({
   article,
+  headingLevel: Heading,
 }: {
-  article: {
-    slug: string
-    title: string
-    date: string
-    description: string
-  }
+  article: ArticleWithSlug
+  headingLevel: 'h2' | 'h3'
 }) {
   return (
-    <Link
-      href={`/articles/${article.slug}`}
-      className="group block"
-    >
-      <article className="flex flex-col gap-1">
+    <article>
+      <Link
+        href={`/articles/${article.slug}`}
+        className="bg-card hover:border-foreground/25 focus-visible:outline-ring block rounded-xl border p-4 shadow-xs transition-[border-color,box-shadow] duration-150 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-base font-medium text-foreground underline-offset-2 group-hover:underline">
+          <Heading className="text-foreground min-w-0 text-sm/5 font-medium text-pretty">
             {article.title}
-          </h2>
+          </Heading>
           <time
             dateTime={article.date}
-            className="hidden flex-none text-sm tabular-nums text-muted-foreground sm:block"
+            className="text-muted-foreground shrink-0 text-sm/5 tabular-nums"
           >
-            {formatDate(article.date)}
+            {formatMonth(article.date)}
           </time>
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground mt-1 text-sm/5 text-pretty">
           {article.description}
         </p>
-      </article>
-    </Link>
+      </Link>
+    </article>
   )
 }
