@@ -81,7 +81,7 @@ function DockIcon({
     >
       <a
         href={`#${tool.id}`}
-        aria-label={tool.name}
+        aria-label={tool.dockName ?? tool.name}
         onClick={(event) => showTool(event, tool.id)}
         className="group block size-full rounded-[23%] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
@@ -114,7 +114,7 @@ function DockIcon({
           aria-hidden="true"
           className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 hidden -translate-x-1/2 rounded-md bg-black/70 px-2 py-0.5 text-xs whitespace-nowrap text-white backdrop-blur-md group-hover:block group-focus-visible:block"
         >
-          {tool.name}
+          {tool.dockName ?? tool.name}
         </span>
       </a>
     </motion.li>

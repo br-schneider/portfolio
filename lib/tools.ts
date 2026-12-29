@@ -1,6 +1,7 @@
 export type ToolItem = {
   id: string
   name: string
+  dockName?: string
   href: string
   logo: string
   insetLogo?: boolean
@@ -15,8 +16,9 @@ export const toolGroups: { title: string; tools: ToolItem[] }[] = [
       {
         id: 'rex-by-superlogical',
         name: 'Rex by Superlogical',
+        dockName: 'Rex',
         href: 'https://www.superlogical.com/?utm_source=bretts.dev',
-        logo: '/logos/rex.png',
+        logo: '/logos/rex-app.png',
         description:
           'My workspace for terminals and coding agents, with persistent sessions I can pick up across devices.',
       },
