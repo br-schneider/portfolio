@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import * as cheerio from 'cheerio'
+import { createDocument } from '@mixmark-io/domino'
 import TurndownService from 'turndown'
 
 const INTERNAL_HEADER = 'x-md-internal-fetch'
@@ -20,45 +20,52 @@ function wantsMarkdown(accept: string | null): boolean {
 }
 
 function htmlToMarkdown(html: string): string {
-  const $ = cheerio.load(html)
-  $('script, style, noscript, svg, link[rel="preload"]').remove()
-  $('img').each((_, el) => {
-    const $img = $(el)
-    if (!($img.attr('alt') || '').trim()) $img.remove()
+  const document = createDocument(html)
+  Array.from(
+    document.querySelectorAll(
+      'script, style, noscript, svg, link[rel="preload"]',
+    ),
+  ).forEach((element) => element.remove())
+  Array.from(document.querySelectorAll('img')).forEach((image) => {
+    if (!image.getAttribute('alt')?.trim()) image.remove()
   })
-  const main = $('main').first()
-  const root = main.length ? main : $('body')
+  const root = document.querySelector('main') ?? document.body
 
-  root.find('a').each((_, el) => {
-    const $a = $(el)
-    const href = $a.attr('href')
+  Array.from(root.querySelectorAll('a')).forEach((link) => {
+    const href = link.getAttribute('href')
     if (!href) return
 
-    const $heading = $a.find('h1,h2,h3,h4,h5,h6').first()
-    if ($heading.length) {
-      const text = $heading.text().trim()
-      $heading.empty().append($('<a></a>').attr('href', href).text(text))
-      $a.replaceWith($a.contents())
+    const heading = link.querySelector('h1,h2,h3,h4,h5,h6')
+    if (heading) {
+      const headingLink = document.createElement('a')
+      headingLink.setAttribute('href', href)
+      headingLink.textContent = (heading.textContent ?? '').trim()
+      heading.textContent = ''
+      heading.appendChild(headingLink)
+      link.replaceWith(...Array.from(link.childNodes))
       return
     }
 
-    const $time = $a.find('time').first()
-    if ($time.length) {
-      const dateText = $time.text().trim()
-      $time.remove()
-      const titleText = $a.text().trim()
-      $a.empty().text(titleText)
-      if (dateText) $a.after(` — ${dateText}`)
+    const time = link.querySelector('time')
+    if (time) {
+      const dateText = (time.textContent ?? '').trim()
+      time.remove()
+      link.textContent = (link.textContent ?? '').trim()
+      if (dateText) link.after(` — ${dateText}`)
       return
     }
 
-    if (!$a.text().trim()) {
-      const label = ($a.attr('aria-label') || $a.attr('title') || '').trim()
-      if (label) $a.text(label)
+    if (!link.textContent?.trim()) {
+      const label = (
+        link.getAttribute('aria-label') ||
+        link.getAttribute('title') ||
+        ''
+      ).trim()
+      if (label) link.textContent = label
     }
   })
 
-  return turndown.turndown(root.html() || '').trim()
+  return turndown.turndown(root.innerHTML).trim()
 }
 
 export async function proxy(req: NextRequest) {

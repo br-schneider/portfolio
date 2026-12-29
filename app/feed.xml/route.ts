@@ -1,5 +1,5 @@
+import { createDocument } from '@mixmark-io/domino'
 import assert from 'assert'
-import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
 
 export async function GET(req: Request) {
@@ -37,13 +37,13 @@ export async function GET(req: Request) {
   for (const id of articleIds) {
     const url = String(new URL(`/articles/${id}`, req.url))
     const html = await (await fetch(url)).text()
-    const $ = cheerio.load(html)
+    const document = createDocument(html)
 
     const publicUrl = `${siteUrl}/articles/${id}`
-    const article = $('article').first()
-    const title = article.find('h1').first().text()
-    const date = article.find('time').first().attr('datetime')
-    const content = article.find('[data-mdx-content]').first().html()
+    const article = document.querySelector('article')
+    const title = article?.querySelector('h1')?.textContent
+    const date = article?.querySelector('time')?.getAttribute('datetime')
+    const content = article?.querySelector('[data-mdx-content]')?.innerHTML
 
     assert(typeof title === 'string')
     assert(typeof date === 'string')
