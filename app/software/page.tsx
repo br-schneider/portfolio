@@ -1,4 +1,5 @@
 import { type Metadata } from 'next'
+import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode } from 'react'
 
@@ -111,8 +112,12 @@ export default async function Projects() {
                       </Badge>
                     )}
                 </div>
-                <span className="text-muted-foreground group-hover:text-foreground flex-none text-xs transition-colors">
-                  {project.label} ↗
+                <span className="text-muted-foreground group-hover:text-foreground inline-flex flex-none items-center gap-1 text-xs transition-colors">
+                  {project.label}
+                  <ArrowUpRight
+                    className="size-3 shrink-0"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
               <p className="text-muted-foreground mt-1 text-sm text-pretty">

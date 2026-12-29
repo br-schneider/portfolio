@@ -21,12 +21,13 @@ function wantsMarkdown(accept: string | null): boolean {
 }
 
 function htmlToMarkdown(html: string): string {
-  const document = createDocument(html)
+  const source = createDocument(html)
   Array.from(
-    document.querySelectorAll(
+    source.querySelectorAll(
       'script, style, noscript, svg, button, link[rel="preload"], [data-demo]',
     ),
   ).forEach((element) => element.remove())
+  const document = createDocument(source.documentElement.outerHTML)
   Array.from(document.querySelectorAll('img')).forEach((image) => {
     if (!image.getAttribute('alt')?.trim()) image.remove()
   })

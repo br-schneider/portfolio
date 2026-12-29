@@ -6,6 +6,7 @@ import { Container } from '@/components/tailwind/container'
 import portraitImage from '@/images/portrait.jpg'
 import { getAllArticles } from '@/lib/articles'
 import { profile } from '@/lib/profile'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -55,7 +56,8 @@ export default async function Home() {
                 aria-label="View all articles"
                 className={trayActionClassName}
               >
-                View all &rarr;
+                View all
+                <ArrowRight className="size-3 shrink-0" aria-hidden="true" />
               </Link>
             }
           >

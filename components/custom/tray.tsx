@@ -1,5 +1,5 @@
 export const trayActionClassName =
-  'text-muted-foreground hover:text-foreground hover:bg-foreground/5 focus-visible:outline-ring -mx-2 -my-1 rounded-lg px-2 py-1 text-xs transition-[color,background-color,box-shadow,scale] duration-150 ease-out hover:inset-shadow-xs focus-visible:outline-2 motion-safe:active:scale-96'
+  'text-muted-foreground hover:text-foreground hover:bg-foreground/5 focus-visible:outline-ring -mx-2 -my-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs transition-[color,background-color,box-shadow,scale] duration-150 ease-out hover:inset-shadow-xs focus-visible:outline-2 motion-safe:active:scale-96'
 
 export function Tray({
   title,

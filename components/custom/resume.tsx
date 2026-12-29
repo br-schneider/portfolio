@@ -1,6 +1,7 @@
 import { LogoTile } from '@/components/custom/logo-tile'
 import { Tray, trayActionClassName } from '@/components/custom/tray'
 import { career } from '@/lib/profile'
+import { ArrowDown } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Resume() {
@@ -13,7 +14,8 @@ export default function Resume() {
           download="Brett Schneider's Resume.pdf"
           className={trayActionClassName}
         >
-          Resume &darr;
+          Resume
+          <ArrowDown className="size-3 shrink-0" aria-hidden="true" />
         </a>
       }
     >
