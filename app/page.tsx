@@ -36,6 +36,7 @@ export default async function Home() {
               <Link
                 className="hover:text-foreground underline underline-offset-2 transition-colors"
                 href={`${profile.company.url}?utm_source=bretts.dev`}
+                target="_blank"
               >
                 {profile.company.name}
               </Link>

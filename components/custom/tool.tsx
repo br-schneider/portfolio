@@ -20,6 +20,7 @@ export function Tool({
       <Link
         id={id}
         href={href}
+        target="_blank"
         className="group hover:bg-accent focus-visible:outline-ring -mx-2 flex scroll-mt-24 items-start gap-3 rounded-lg p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <div className="mt-0.5">

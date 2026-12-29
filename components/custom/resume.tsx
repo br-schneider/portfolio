@@ -24,6 +24,7 @@ export default function Resume() {
           <li key={role.company}>
             <Link
               href={`${role.url}?utm_source=bretts.dev`}
+              target="_blank"
               className="hover:bg-accent focus-visible:outline-ring flex items-center gap-3 rounded-[0.5rem] px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <LogoTile logo={role.logo} />
