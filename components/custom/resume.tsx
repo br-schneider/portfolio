@@ -1,33 +1,20 @@
-'use client'
-
 import { LogoTile } from '@/components/custom/logo-tile'
 import { Tray } from '@/components/custom/tray'
 import { career } from '@/lib/profile'
 import Link from 'next/link'
 
 export default function Resume() {
-  const handleDownload = () => {
-    fetch('/brett_schneider_resume.pdf').then((response) => {
-      response.blob().then((blob) => {
-        const fileURL = window.URL.createObjectURL(blob)
-        const alink = document.createElement('a')
-        alink.href = fileURL
-        alink.download = "Brett Schneider's Resume.pdf"
-        alink.click()
-      })
-    })
-  }
-
   return (
     <Tray
       title="Work"
       action={
-        <button
-          onClick={handleDownload}
+        <a
+          href="/brett_schneider_resume.pdf"
+          download="Brett Schneider's Resume.pdf"
           className="text-muted-foreground hover:text-foreground text-xs transition-colors"
         >
           Resume &darr;
-        </button>
+        </a>
       }
     >
       <ol className="bg-card rounded-xl border p-1 shadow-xs">

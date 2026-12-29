@@ -29,6 +29,12 @@ export const career = [
     title: profile.title,
     start: '2026',
     end: 'Present',
+    location: 'Austin, TX',
+    highlights: [
+      'Lead all software engineering as the first technical hire.',
+      "Built Annie, an AI accounting analyst that answers questions in Slack, pulls numbers from a client's books and apps, and posts updates to QuickBooks and Xero once the team approves.",
+      'Built the platform the firm runs on, including client dashboards, the month-end close, and practice management, giving the team back more than 30 hours a week.',
+    ],
   },
   {
     company: 'MeritFirst',
@@ -37,6 +43,13 @@ export const career = [
     title: 'Founding Engineer',
     start: '2025',
     end: '2026',
+    location: 'Austin, TX',
+    highlights: [
+      'Helped a hiring platform backed by 8VC and Slow Ventures win its first customers and an investment from Vercel CEO Guillermo Rauch.',
+      'Started the codebase and built most of its foundation, from the test builder to the candidate experience.',
+      'Created AI phone interviews, where candidates talk live with an AI persona and are scored on a rubric.',
+      "Built the pipeline that records, transcribes, and scores candidates' video and audio answers.",
+    ],
   },
   {
     company: 'Concentro',
@@ -45,6 +58,13 @@ export const career = [
     title: 'Founding Engineer',
     start: '2024',
     end: '2025',
+    location: 'New York, NY',
+    highlights: [
+      'Built and launched a tax-credit trading platform on Next.js, Postgres, and AWS Lambda, enabling the company to close multimillion-dollar transactions.',
+      'Created an automated underwriting pipeline that ingests more than thirty document types, runs extraction logic, and returns a diligence package in a fraction of the previous review time.',
+      'Formalized engineering hiring, rolled out continuous integration, codified code-review guidelines, and onboarded the first cohort of engineers.',
+      'Helped founders secure a three million dollar seed round by refining the pitch narrative and giving real-time product walkthroughs that demonstrated market fit.',
+    ],
   },
   {
     company: 'Gladiate',
@@ -53,6 +73,12 @@ export const career = [
     title: 'Founding Engineer',
     start: '2022',
     end: '2024',
+    location: 'Austin, TX',
+    highlights: [
+      'Built the first version of an operating system for personal injury law firms, taking it from whiteboard sketches to a production launch with paying users.',
+      'Led development of key features that drove early user acquisition and directly influenced product-market traction.',
+      'Interviewed and onboarded new engineers, expanding the team and establishing a culture of code quality and fast feedback.',
+    ],
   },
   {
     company: 'Kearney',
@@ -61,6 +87,12 @@ export const career = [
     title: 'Software Engineer',
     start: '2021',
     end: '2022',
+    location: 'Austin, TX',
+    highlights: [
+      'Delivered analytics dashboards in Vue.js and Nuxt that turned raw client data into actionable insights.',
+      'Enhanced React and Next.js applications with new functionality that improved usability and lifted customer satisfaction scores.',
+      'Took ownership of projects end-to-end, from requirements gathering through production rollout and monitoring.',
+    ],
   },
   {
     company: 'Dogsilly',
@@ -69,8 +101,22 @@ export const career = [
     title: 'Software Engineer',
     start: '2020',
     end: '2021',
+    location: 'Los Angeles, CA',
+    highlights: [
+      'Re-platformed a legacy ecommerce site to a React and TypeScript stack backed by a serverless API, unlocking faster page loads and simpler maintenance.',
+      'Built a custom order-fulfillment workflow and integrated key third-party services, streamlining operations and reducing manual steps for the team.',
+    ],
   },
 ]
+
+export const summary =
+  'Entrepreneurial software engineer with years of experience shipping production systems and leading lean teams at venture-backed startups. Proven ability to turn ambiguous concepts into scalable products, raise capital through compelling demos, and hire and mentor engineers. Passionate about developer experience and product design.'
+
+export const education = {
+  school: 'University of Colorado Boulder',
+  degree: 'Computer Science',
+  year: '2021',
+}
 
 export const personalProjects = [
   {

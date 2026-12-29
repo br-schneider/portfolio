@@ -22,7 +22,7 @@ export function renderLlmDocument(articles: ArticleWithSlug[], full = false) {
 
   if (full) {
     sections.push(
-      `## Work history\n\n${career.map((role) => `- ${role.company}: ${role.title}, ${role.start} to ${role.end.toLowerCase()}.`).join('\n')}`,
+      `## Work history\n\n${career.map((role) => `- ${role.company}: ${role.title}, ${role.start} to ${role.end.toLowerCase()}.\n${role.highlights.map((highlight) => `  - ${highlight}`).join('\n')}`).join('\n')}\n\nThe same history is available as a [PDF resume](${siteLink('/brett_schneider_resume.pdf')}).`,
       `## Personal software\n\n${personalProjects.map((project) => `### [${project.name}](${project.href})\n\n${project.description}`).join('\n\n')}`,
       `## Tools\n\n${toolGroups.map((group) => `### ${group.title}\n\n${group.tools.map((tool) => `- [${tool.name}](${tool.href}): ${tool.description}`).join('\n')}`).join('\n\n')}`,
       `## Public profiles\n\n- [GitHub](${profile.socials.github})\n- [LinkedIn](${profile.socials.linkedin})\n- [X](${profile.socials.x})`,
