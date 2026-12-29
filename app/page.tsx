@@ -61,12 +61,7 @@ export default async function Home() {
           >
             <div className="flex flex-col gap-1">
               {displayedArticles.map((article) => (
-                <Article
-                  key={article.slug}
-                  article={article}
-                  headingLevel="h3"
-                  variant="card"
-                />
+                <Article key={article.slug} article={article} />
               ))}
             </div>
           </Tray>

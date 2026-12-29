@@ -1,4 +1,4 @@
-import Article from '@/components/custom/article'
+import ArticleTimeline from '@/components/custom/article-timeline'
 import { SimpleLayout } from '@/components/tailwind/simple-layout'
 import { Metadata } from 'next'
 import { getAllArticles } from '../../lib/articles'
@@ -17,11 +17,7 @@ export default async function ArticlesPage() {
       title="My Thoughts on Software and Business Strategy."
       intro="Dive into my analyses on software design, business strategy, and technological advancements in the industry."
     >
-      <div className="-my-2 flex flex-col gap-4">
-        {articles.map((article) => (
-          <Article key={article.slug} article={article} headingLevel="h2" />
-        ))}
-      </div>
+      <ArticleTimeline articles={articles} />
     </SimpleLayout>
   )
 }
