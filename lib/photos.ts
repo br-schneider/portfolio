@@ -1,5 +1,6 @@
 import { glob } from 'fast-glob'
 import { open } from 'node:fs/promises'
+import { mixPhotos } from './mix-photos'
 import { getPhotoLocation } from './photo-locations'
 
 export interface Photo {
@@ -61,9 +62,5 @@ export async function getAllPhotos() {
     })),
   )
 
-  return photos.sort(
-    (a, b) =>
-      (a.dateTaken ?? '').localeCompare(b.dateTaken ?? '') ||
-      a.filename.localeCompare(b.filename),
-  )
+  return mixPhotos(photos)
 }
