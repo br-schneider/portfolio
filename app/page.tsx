@@ -1,6 +1,7 @@
 import Article from '@/components/custom/article'
 import Resume from '@/components/custom/resume'
 import SocialIconsRow from '@/components/custom/social-icons-row'
+import { SoftwareList } from '@/components/custom/software-list'
 import { Tray, trayActionClassName } from '@/components/custom/tray'
 import { Container } from '@/components/tailwind/container'
 import portraitImage from '@/images/portrait.jpg'
@@ -9,6 +10,8 @@ import { profile } from '@/lib/profile'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+
+export const revalidate = 86400
 
 export default async function Home() {
   const allArticles = await getAllArticles()
@@ -49,6 +52,10 @@ export default async function Home() {
         </div>
 
         <div className="mt-14">
+          <SoftwareList />
+        </div>
+
+        <div className="mt-6">
           <Tray
             title="Articles"
             action={

@@ -9,7 +9,7 @@ import { SelfPingDemo } from '@/components/custom/demos/selfping-demo'
 import { ProjectStat } from '@/components/custom/project-stat'
 import { SimpleLayout } from '@/components/tailwind/simple-layout'
 import { personalProjects } from '@/lib/profile'
-import { getSelfPingArr } from '@/lib/selfping-arr'
+import { getProjectStats } from '@/lib/project-stats'
 
 export const revalidate = 86400
 
@@ -19,53 +19,6 @@ const demos: Record<string, ReactNode> = {
   SelfPing: <SelfPingDemo />,
 }
 
-async function getLifetimeDownloads() {
-  const today = new Date().toISOString().slice(0, 10)
-  const ranges: string[] = []
-
-  for (let year = 2026; year <= Number(today.slice(0, 4)); year++) {
-    const start = year === 2026 ? '2026-03-19' : `${year}-01-01`
-    const end = year === Number(today.slice(0, 4)) ? today : `${year}-12-31`
-    ranges.push(`${start}:${end}`)
-  }
-
-  try {
-    const counts = await Promise.all(
-      ranges.map(async (range) => {
-        const response = await fetch(
-          `https://api.npmjs.org/downloads/point/${range}/nextjs-nav-guard`,
-          { next: { revalidate: 86400 }, signal: AbortSignal.timeout(5000) },
-        )
-
-        if (!response.ok) throw new Error('Could not fetch npm downloads')
-
-        const data: { downloads?: unknown } = await response.json()
-        if (
-          typeof data.downloads !== 'number' ||
-          !Number.isSafeInteger(data.downloads) ||
-          data.downloads < 0
-        ) {
-          throw new Error('Invalid npm download count')
-        }
-
-        return data.downloads
-      }),
-    )
-
-    return counts.reduce((total, count) => total + count, 0)
-  } catch {
-    return null
-  }
-}
-
-function compact(value: number, options?: Intl.NumberFormatOptions) {
-  return value.toLocaleString('en-US', {
-    notation: 'compact',
-    maximumFractionDigits: 1,
-    ...options,
-  })
-}
-
 export const metadata: Metadata = {
   title: 'Personal Software',
   description:
@@ -73,27 +26,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Projects() {
-  const [lifetimeDownloads, selfPingArr] = await Promise.all([
-    getLifetimeDownloads(),
-    getSelfPingArr(),
-  ])
-  const stats = new Map<string, { value: string; label: string }>()
-  if (selfPingArr !== null) {
-    stats.set('SelfPing', {
-      value: compact(selfPingArr, {
-        style: 'currency',
-        currency: 'USD',
-        roundingMode: 'floor',
-      }),
-      label: 'ARR',
-    })
-  }
-  if (lifetimeDownloads !== null) {
-    stats.set('nextjs-nav-guard', {
-      value: compact(lifetimeDownloads),
-      label: 'Downloads',
-    })
-  }
+  const stats = await getProjectStats()
 
   return (
     <SimpleLayout
@@ -106,7 +39,8 @@ export default async function Projects() {
           return (
             <section
               key={project.name}
-              className="bg-tray ring-border/60 relative rounded-2xl p-1 ring-1"
+              id={project.name.toLowerCase()}
+              className="bg-tray ring-border/60 relative scroll-mt-10 rounded-2xl p-1 ring-1"
             >
               <div
                 data-demo
@@ -135,7 +69,12 @@ export default async function Projects() {
                   {project.description}
                 </p>
               </Link>
-              {stat && <ProjectStat {...stat} />}
+              {stat && (
+                <ProjectStat
+                  {...stat}
+                  className="absolute -top-3 right-5 z-10"
+                />
+              )}
             </section>
           )
         })}
