@@ -85,18 +85,22 @@ export default function typographyStyles({
         'h2, h3': {
           color: 'var(--tw-prose-headings)',
           fontWeight: theme('fontWeight.medium'),
+          textWrap: 'balance',
+        },
+        'p, li': {
+          textWrap: 'pretty',
         },
         h2: {
           fontSize: theme('fontSize.xl')[0],
           lineHeight: theme('lineHeight.7'),
-          marginTop: theme('spacing.20'),
-          marginBottom: theme('spacing.4'),
+          marginTop: theme('spacing.14'),
+          marginBottom: theme('spacing.3'),
         },
         h3: {
           fontSize: theme('fontSize.base')[0],
           lineHeight: theme('lineHeight.7'),
-          marginTop: theme('spacing.16'),
-          marginBottom: theme('spacing.4'),
+          marginTop: theme('spacing.10'),
+          marginBottom: theme('spacing.3'),
         },
         ':is(h2, h3) + *': {
           marginTop: 0,

@@ -193,53 +193,31 @@
 }
 
 /* Syntax highlighting — monochrome */
-pre[class*='language-'] {
-  color: var(--color-neutral-200);
-  border-radius: 5px;
-}
-
-.token.tag,
-.token.class-name,
-.token.selector,
-.token.selector .class,
-.token.selector.class,
-.token.function {
-  color: var(--color-neutral-300);
-}
-
-.token.attr-name,
+.token.comment,
+.token.punctuation,
+.token.operator,
+.token.combinator,
 .token.keyword,
 .token.rule,
-.token.pseudo-class,
-.token.important {
-  color: var(--color-neutral-400);
-}
-
-.token.module {
-  color: var(--color-neutral-300);
-}
-
-.token.attr-value,
-.token.class,
-.token.string,
-.token.property {
-  color: var(--color-neutral-200);
-}
-
-.token.punctuation,
 .token.attr-equals {
-  color: var(--color-neutral-500);
+  color: hsl(var(--muted-foreground));
 }
 
-.token.unit,
-.language-css .token.function {
-  color: var(--color-neutral-300);
+.token.string,
+.token.attr-value,
+.language-css {
+  color: #3d7350;
 }
 
-.token.comment,
-.token.operator,
-.token.combinator {
-  color: var(--color-neutral-500);
+.dark .token.string,
+.dark .token.attr-value,
+.dark .language-css {
+  color: #93c5a3;
+}
+
+.language-css .token.property,
+.language-css .token.selector {
+  color: hsl(var(--foreground));
 }
 
 /* Scrollbar */

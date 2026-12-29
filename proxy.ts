@@ -24,7 +24,7 @@ function htmlToMarkdown(html: string): string {
   const source = createDocument(html)
   Array.from(
     source.querySelectorAll(
-      'script, style, noscript, svg, button, link[rel="preload"], [data-demo], [aria-hidden="true"]',
+      'script, style, noscript, svg, button, link[rel="preload"], [data-demo], [data-code-language], [aria-hidden="true"]',
     ),
   ).forEach((element) => element.remove())
   const document = createDocument(source.documentElement.outerHTML)
@@ -78,7 +78,9 @@ function htmlToMarkdown(html: string): string {
   })
 
   Array.from(root.querySelectorAll('a, span')).forEach((element) => {
-    if (element.nextSibling?.nodeType === 1) element.after(' ')
+    if (element.nextSibling?.nodeType === 1 && !element.closest('pre')) {
+      element.after(' ')
+    }
   })
   for (const [selector, attribute] of [
     ['a', 'href'],

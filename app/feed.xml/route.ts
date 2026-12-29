@@ -44,7 +44,11 @@ export async function GET(req: Request) {
     const article = document.querySelector('article')
     const title = article?.querySelector('h1')?.textContent
     const date = article?.querySelector('time')?.getAttribute('datetime')
-    const content = article?.querySelector('[data-mdx-content]')?.innerHTML
+    const body = article?.querySelector('[data-mdx-content]')
+    Array.from(
+      body?.querySelectorAll('button, svg, [data-code-language]') ?? [],
+    ).forEach((element) => element.remove())
+    const content = body?.innerHTML
 
     assert(typeof title === 'string')
     assert(typeof date === 'string')

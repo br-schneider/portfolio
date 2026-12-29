@@ -1,5 +1,10 @@
 import { MDXComponents } from 'mdx/types'
-import Image, { type ImageProps } from 'next/image'
+import {
+  ArticleImage,
+  BeforeAfter,
+  CodeBlock,
+  Tweet,
+} from '@/components/custom/article-blocks'
 
 export function useMDXComponents(components: MDXComponents) {
   return {
@@ -11,6 +16,9 @@ export function useMDXComponents(components: MDXComponents) {
         {...props}
       />
     ),
-    Image: (props: ImageProps) => <Image {...props} />,
+    pre: CodeBlock,
+    Image: ArticleImage,
+    BeforeAfter,
+    Tweet,
   }
 }

@@ -1,6 +1,11 @@
 import glob from 'fast-glob'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 
-interface Article {
+const articlesDirectory = path.join(process.cwd(), 'app/articles')
+const wordsPerMinute = 200
+
+export interface Article {
   title: string
   description: string
   author: string
@@ -9,6 +14,22 @@ interface Article {
 
 export interface ArticleWithSlug extends Article {
   slug: string
+  minutes: number
+}
+
+async function getReadingMinutes(articleFilename: string) {
+  const source = await readFile(
+    path.join(articlesDirectory, articleFilename),
+    'utf8',
+  )
+  const words = source
+    .slice(source.indexOf('<ArticleLayout'))
+    .replace(/^.*\n/, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/<[^>]*>/g, ' ')
+    .match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu)
+
+  return Math.max(1, Math.round((words?.length ?? 0) / wordsPerMinute))
 }
 
 async function importArticle(
@@ -21,13 +42,14 @@ async function importArticle(
 
   return {
     slug: articleFilename.replace(/(\/page)?\.mdx$/, ''),
+    minutes: await getReadingMinutes(articleFilename),
     ...article,
   }
 }
 
 export async function getAllArticles() {
   const articleFilenames = await glob('*/page.mdx', {
-    cwd: './app/articles',
+    cwd: articlesDirectory,
   })
 
   const articles = await Promise.all(articleFilenames.map(importArticle))
