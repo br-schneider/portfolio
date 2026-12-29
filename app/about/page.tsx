@@ -99,6 +99,18 @@ export default function About() {
         <div className="mt-16">
           <div className="text-muted-foreground space-y-5 text-base text-pretty">
             <p>
+              Over the years I&apos;ve launched SaaS products, grown design
+              systems, and guided lean teams at venture-backed startups from
+              first sketch to public release. My favorite part is taking a
+              complex idea and turning it into clear, useful software.
+            </p>
+            <p>
+              I care deeply about the way design and engineering meet. A product
+              shines when its logic feels effortless and its interface feels
+              welcoming, and I want what I build to be friendly and valuable for
+              the people who rely on it.
+            </p>
+            <p>
               When I&apos;m not working, I&apos;m usually checking out a new
               restaurant or bar, playing golf, or out on the water wakeboarding
               and wakesurfing.
