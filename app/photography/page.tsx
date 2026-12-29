@@ -1,14 +1,8 @@
 import { ParallaxScroll } from '@/components/custom/parallax-scroll'
 import { SimpleLayout } from '@/components/tailwind/simple-layout'
+import { handwriting } from '@/lib/fonts'
 import { getAllPhotos } from '@/lib/photos'
 import { Metadata } from 'next'
-import { Reenie_Beanie } from 'next/font/google'
-
-const handwriting = Reenie_Beanie({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-handwriting',
-})
 
 export const metadata: Metadata = {
   title: 'Photography',

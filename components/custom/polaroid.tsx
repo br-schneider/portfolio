@@ -1,56 +1,53 @@
 'use client'
 
-import { formatDate, formatMonth } from '@/lib/formatDate'
-import Image from 'next/image'
+import { formatMonth } from '@/lib/formatDate'
+import { cn } from '@/lib/utils'
+import Image, { type StaticImageData } from 'next/image'
 import { type CSSProperties, useState } from 'react'
 
-export type PolaroidPhoto = {
-  src: string
-  dateTaken: string | null
-  location: string | null
-}
-
-const tilts = ['-1.6deg', '1.1deg', '-0.5deg', '1.8deg', '-1.2deg', '0.6deg']
-
-function getAltText({ dateTaken, location }: PolaroidPhoto) {
-  return [
-    location ? `Photo of ${location}` : 'Photo',
-    dateTaken && formatDate(dateTaken),
-  ]
-    .filter(Boolean)
-    .join(', ')
-}
-
 export function Polaroid({
-  photo,
-  index,
+  src,
+  alt,
+  caption,
+  dateTaken,
+  tilt,
+  sizes,
+  preload,
+  className,
 }: {
-  photo: PolaroidPhoto
-  index: number
+  src: string | StaticImageData
+  alt: string
+  caption?: string | null
+  dateTaken?: string | null
+  tilt: string
+  sizes: string
+  preload?: boolean
+  className?: string
 }) {
   const [developed, setDeveloped] = useState(false)
 
   return (
     <figure
-      className="polaroid"
-      style={{ '--tilt': tilts[index % tilts.length] } as CSSProperties}
+      className={cn('polaroid', className)}
+      style={{ '--tilt': tilt } as CSSProperties}
     >
       <div className="polaroid-frame">
         <div className="polaroid-photo" data-developed={developed}>
           <Image
-            src={photo.src}
-            alt={getAltText(photo)}
+            src={src}
+            alt={alt}
             fill
-            sizes="(min-width: 640px) 340px, 120vw"
+            sizes={sizes}
+            preload={preload}
             className="object-cover"
             onLoad={() => setDeveloped(true)}
           />
         </div>
         <figcaption className="polaroid-caption">
-          {photo.location && <p>{photo.location}</p>}
-          {photo.dateTaken && (
-            <time className="polaroid-date" dateTime={photo.dateTaken}>
-              {formatMonth(photo.dateTaken)}
+          {caption && <p>{caption}</p>}
+          {dateTaken && (
+            <time className="polaroid-date" dateTime={dateTaken}>
+              {formatMonth(dateTaken)}
             </time>
           )}
         </figcaption>
