@@ -18,16 +18,6 @@ const nextConfig = {
     turbopackFileSystemCacheForBuild: true,
     mdxRs: false,
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'bretts.dev',
-        port: '',
-        pathname: '/drone/**',
-      },
-    ],
-  },
   async headers() {
     return [
       {

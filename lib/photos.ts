@@ -53,11 +53,17 @@ export async function getAllPhotos() {
 
   // const photos = await Promise.all(photoFilenames.map(importPhoto))
 
-  return Promise.all(
+  const photos = await Promise.all(
     photoFilenames.map(async (filename) => ({
       filename,
       dateTaken: await getDateTaken(filename),
       location: getPhotoLocation(filename),
     })),
+  )
+
+  return photos.sort(
+    (a, b) =>
+      (a.dateTaken ?? '').localeCompare(b.dateTaken ?? '') ||
+      a.filename.localeCompare(b.filename),
   )
 }

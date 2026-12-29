@@ -5,8 +5,10 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-photos.mjs && next build",
     "start": "next start",
+    "add-photos": "node scripts/add-photos.mjs",
+    "check-photos": "node scripts/check-photos.mjs",
     "social:images": "node scripts/social-images.mjs",
     "lint": "eslint ."
   },
@@ -59,6 +61,7 @@
     "@typescript-eslint/parser": "^5.62.0",
     "eslint": "^9.39.0",
     "eslint-config-next": "16.5.3",
+    "exif-reader": "2.0.3",
     "playwright": "1.64.1",
     "prettier": "^3.1.1",
     "prettier-plugin-tailwindcss": "^0.6.14",

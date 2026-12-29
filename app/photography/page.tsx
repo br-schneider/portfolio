@@ -19,7 +19,7 @@ export default async function PhotographyPage() {
   const photos = await getAllPhotos()
 
   const polaroids = photos.map(({ filename, dateTaken, location }) => ({
-    src: `https://bretts.dev/drone/${filename}`,
+    src: `/drone/${filename}`,
     dateTaken,
     location,
   }))

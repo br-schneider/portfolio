@@ -14,7 +14,7 @@ const tilts = ['-1.6deg', '1.1deg', '-0.5deg', '1.8deg', '-1.2deg', '0.6deg']
 
 function getAltText({ dateTaken, location }: PolaroidPhoto) {
   return [
-    location ? `Drone photo of ${location}` : 'Drone photo',
+    location ? `Photo of ${location}` : 'Photo',
     dateTaken && formatDate(dateTaken),
   ]
     .filter(Boolean)
