@@ -85,6 +85,107 @@
 .stagger > *:nth-child(7) { animation-delay: 360ms; }
 .stagger > *:nth-child(8) { animation-delay: 420ms; }
 
+.polaroid {
+  container-type: inline-size;
+  position: relative;
+  border-radius: 3px;
+  background-color: #f8f6f0;
+  background-image:
+    url('/textures/paper.png'),
+    linear-gradient(168deg, #fffefa 0%, #f7f5ee 55%, #ece8de 100%);
+  background-size: 96px 96px, 100% 100%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(96 84 60 / 0.18),
+    inset 0 0 0 0.5px rgb(96 84 60 / 0.16),
+    0 1px 1px rgb(40 34 22 / 0.14),
+    0 3px 6px -1px rgb(40 34 22 / 0.14),
+    0 14px 24px -10px rgb(40 34 22 / 0.28);
+  rotate: var(--tilt);
+}
+.dark .polaroid {
+  filter: brightness(0.9);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(96 84 60 / 0.3),
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 16px 28px -8px rgb(0 0 0 / 0.7);
+}
+.polaroid-frame {
+  padding: 5.6cqw 5.1cqw 0;
+}
+.polaroid-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1px;
+  background: linear-gradient(160deg, #6f7a74, #4b544f 60%, #3c4340);
+}
+.polaroid-photo img {
+  opacity: 0;
+  filter: contrast(0.6) brightness(1.35) saturate(0.35) sepia(0.35);
+  transition:
+    opacity 0.5s ease-out,
+    filter 1.4s ease-out;
+}
+.polaroid-photo[data-developed='true'] img {
+  opacity: 1;
+  filter: contrast(0.95) brightness(1.04) saturate(0.92) sepia(0.1);
+}
+.polaroid-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      118deg,
+      rgb(255 255 255 / 0.2) 0%,
+      rgb(255 255 255 / 0.06) 26%,
+      transparent 42%,
+      transparent 72%,
+      rgb(255 255 255 / 0.07) 100%
+    ),
+    radial-gradient(
+      circle at 50% 46%,
+      transparent 58%,
+      rgb(24 18 8 / 0.24) 100%
+    );
+  box-shadow:
+    inset 0 1px 2px rgb(20 16 8 / 0.5),
+    inset 0 0 0 0.5px rgb(20 16 8 / 0.35);
+}
+.polaroid-caption {
+  display: flex;
+  height: 21cqw;
+  align-items: center;
+  justify-content: center;
+  color: #2b3140;
+  font-family: var(--font-handwriting), cursive;
+  font-size: 11cqw;
+  line-height: 1;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .polaroid {
+    transition:
+      rotate 0.25s ease-out,
+      scale 0.25s ease-out;
+  }
+  @media (hover: hover) {
+    .polaroid:hover {
+      rotate: 0deg;
+      scale: 1.02;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-photo img {
+    transition: opacity 0.3s ease-out;
+  }
+}
+
 /* Syntax highlighting — monochrome */
 pre[class*='language-'] {
   color: var(--color-neutral-200);
