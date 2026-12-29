@@ -53,15 +53,14 @@ export default function About() {
         <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:gap-10">
           <div className="min-w-0 flex-1">
             <h1 className="text-foreground text-2xl font-medium tracking-tight text-pretty">
-              I&apos;m {profile.givenName}. I&apos;ve been building things since
-              middle school.
+              I&apos;m {profile.givenName}. I build software and companies in{' '}
+              {profile.location.city}.
             </h1>
             <div className="text-muted-foreground mt-6 space-y-5 text-base text-pretty">
               <p>
-                I grew up in Austin, and it&apos;s still my favorite city. As a
-                kid I loved making things and looked up to entrepreneurs and
-                builders, so I started building and selling my own stuff in
-                middle school and never stopped.
+                I grew up here and love this city. I&apos;ve always looked up to
+                entrepreneurs and builders, and I&apos;ve been making and
+                selling things of my own since I was a kid.
               </p>
               <p>
                 Today I&apos;m {profile.title} at{' '}
