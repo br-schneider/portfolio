@@ -3,8 +3,10 @@ import Resume from '@/components/custom/resume'
 import SocialIconsRow from '@/components/custom/social-icons-row'
 import { Tray } from '@/components/custom/tray'
 import { Container } from '@/components/tailwind/container'
+import portraitImage from '@/images/portrait.jpg'
 import { getAllArticles } from '@/lib/articles'
 import { profile } from '@/lib/profile'
+import Image from 'next/image'
 import Link from 'next/link'
 
 export default async function Home() {
@@ -12,26 +14,35 @@ export default async function Home() {
   const displayedArticles = allArticles.slice(0, 3)
 
   return (
-    <Container className="mt-10 sm:mt-14">
+    <Container className="mt-4 sm:mt-14">
       <div className="stagger">
-        <div className="max-w-2xl">
-          <h1 className="text-foreground text-2xl font-medium tracking-tight">
-            {profile.title} at {profile.company.name}
-          </h1>
-          <p className="text-muted-foreground mt-4 text-base">
-            Hi, I&apos;m {profile.givenName}, an entrepreneur based in{' '}
-            {profile.location.city}, {profile.location.region}. I&apos;m{' '}
-            {profile.title} at{' '}
-            <Link
-              className="hover:text-foreground underline underline-offset-2 transition-colors"
-              href={`${profile.company.url}?utm_source=bretts.dev`}
-            >
-              {profile.company.name}
-            </Link>
-            , building {profile.focus}.
-          </p>
-          <div className="mt-4">
-            <SocialIconsRow />
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+          <Image
+            src={portraitImage}
+            alt={`Portrait of ${profile.name}`}
+            sizes="(min-width: 640px) 168px, 96px"
+            preload
+            className="bg-muted aspect-square w-24 shrink-0 rounded-2xl object-cover outline-1 -outline-offset-1 outline-black/10 sm:aspect-4/5 sm:w-42 dark:outline-white/10"
+          />
+          <div className="min-w-0">
+            <h1 className="text-foreground text-2xl font-medium tracking-tight">
+              {profile.title} at {profile.company.name}
+            </h1>
+            <p className="text-muted-foreground mt-3 text-base text-pretty">
+              Hi, I&apos;m {profile.givenName}, an entrepreneur based in{' '}
+              {profile.location.city}, {profile.location.region}. I&apos;m{' '}
+              {profile.title} at{' '}
+              <Link
+                className="hover:text-foreground underline underline-offset-2 transition-colors"
+                href={`${profile.company.url}?utm_source=bretts.dev`}
+              >
+                {profile.company.name}
+              </Link>
+              , building {profile.focus}.
+            </p>
+            <div className="mt-4">
+              <SocialIconsRow />
+            </div>
           </div>
         </div>
 
