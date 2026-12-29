@@ -1,4 +1,3 @@
-import { ReactQueryClientProvider } from '@/components/custom/react-query-client-provider'
 import { Layout } from '@/components/tailwind/layout'
 import { cn } from '@/lib/utils'
 import { personSchema, profile, profileDescription } from '@/lib/profile'
@@ -53,21 +52,19 @@ export default function RootLayout({
           />
         )}
       </head>
-      <ReactQueryClientProvider>
-        <body
-          className={cn(
-            'bg-background min-h-screen font-sans antialiased',
-            fontSans.variable,
-          )}
-        >
-          <Providers>
-            <div className="flex w-full">
-              <Layout>{children}</Layout>
-            </div>
-          </Providers>
-          <Analytics />
-        </body>
-      </ReactQueryClientProvider>
+      <body
+        className={cn(
+          'bg-background min-h-screen font-sans antialiased',
+          fontSans.variable,
+        )}
+      >
+        <Providers>
+          <div className="flex w-full">
+            <Layout>{children}</Layout>
+          </div>
+        </Providers>
+        <Analytics />
+      </body>
     </html>
   )
 }
