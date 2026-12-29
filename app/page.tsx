@@ -1,7 +1,7 @@
 import Article from '@/components/custom/article'
 import Resume from '@/components/custom/resume'
 import SocialIconsRow from '@/components/custom/social-icons-row'
-import { Tray } from '@/components/custom/tray'
+import { Tray, trayActionClassName } from '@/components/custom/tray'
 import { Container } from '@/components/tailwind/container'
 import portraitImage from '@/images/portrait.jpg'
 import { getAllArticles } from '@/lib/articles'
@@ -53,7 +53,7 @@ export default async function Home() {
               <Link
                 href="/articles"
                 aria-label="View all articles"
-                className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+                className={trayActionClassName}
               >
                 View all &rarr;
               </Link>

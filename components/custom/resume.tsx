@@ -1,5 +1,5 @@
 import { LogoTile } from '@/components/custom/logo-tile'
-import { Tray } from '@/components/custom/tray'
+import { Tray, trayActionClassName } from '@/components/custom/tray'
 import { career } from '@/lib/profile'
 import Link from 'next/link'
 
@@ -11,7 +11,7 @@ export default function Resume() {
         <a
           href="/brett_schneider_resume.pdf"
           download="Brett Schneider's Resume.pdf"
-          className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+          className={trayActionClassName}
         >
           Resume &darr;
         </a>
