@@ -80,7 +80,10 @@ export default async function Projects() {
   const stats = new Map<string, { value: string; label: string }>()
   if (selfPingArr !== null) {
     stats.set('SelfPing', {
-      value: compact(selfPingArr, { style: 'currency', currency: 'USD' }),
+      value: compact(Math.floor(selfPingArr / 100) * 100, {
+        style: 'currency',
+        currency: 'USD',
+      }),
       label: 'ARR',
     })
   }
