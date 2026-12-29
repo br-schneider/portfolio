@@ -65,6 +65,7 @@ export default async function Home() {
                   key={article.slug}
                   article={article}
                   headingLevel="h3"
+                  variant="card"
                 />
               ))}
             </div>

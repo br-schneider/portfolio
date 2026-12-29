@@ -60,9 +60,14 @@ export default async function Projects() {
       title="Personal Software."
       intro="Whenever I have a problem, I try to solve it with software. I try to make all my personal software free to use and if not free, priced to cover the cost of its underlying infrastructure."
     >
-      <div className="flex flex-col gap-10">
+      <div className="-my-2 flex flex-col gap-4">
         {personalProjects.map((project) => (
-          <div key={project.name}>
+          <Link
+            key={project.name}
+            href={project.href}
+            target="_blank"
+            className="group hover:bg-accent focus-visible:outline-ring -mx-2 block rounded-lg p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <h2 className="text-foreground text-sm font-medium">
@@ -87,18 +92,14 @@ export default async function Projects() {
                     </Badge>
                   )}
               </div>
-              <Link
-                href={project.href}
-                target="_blank"
-                className="text-muted-foreground hover:text-foreground flex-none text-xs transition-colors"
-              >
+              <span className="text-muted-foreground group-hover:text-foreground flex-none text-xs transition-colors">
                 {project.label} ↗
-              </Link>
+              </span>
             </div>
-            <p className="text-muted-foreground mt-2 text-sm">
+            <p className="text-muted-foreground mt-1 text-sm text-pretty">
               {project.description}
             </p>
-          </div>
+          </Link>
         ))}
       </div>
     </SimpleLayout>
