@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createDocument } from '@mixmark-io/domino'
 import TurndownService from 'turndown'
+import { profile } from '@/lib/profile'
 
 const INTERNAL_HEADER = 'x-md-internal-fetch'
 
@@ -23,7 +24,7 @@ function htmlToMarkdown(html: string): string {
   const document = createDocument(html)
   Array.from(
     document.querySelectorAll(
-      'script, style, noscript, svg, link[rel="preload"], [data-demo]',
+      'script, style, noscript, svg, button, link[rel="preload"], [data-demo]',
     ),
   ).forEach((element) => element.remove())
   Array.from(document.querySelectorAll('img')).forEach((image) => {
@@ -55,6 +56,16 @@ function htmlToMarkdown(html: string): string {
       return
     }
 
+    const parts = Array.from(link.querySelectorAll('span, p'))
+      .filter((element) => !element.querySelector('span, p'))
+      .map((element) => (element.textContent ?? '').trim())
+      .filter(Boolean)
+    if (parts.length > 1) {
+      link.textContent = parts[0]
+      link.after(`: ${parts.slice(1).join(', ')}`)
+      return
+    }
+
     if (!link.textContent?.trim()) {
       const label = (
         link.getAttribute('aria-label') ||
@@ -64,6 +75,21 @@ function htmlToMarkdown(html: string): string {
       if (label) link.textContent = label
     }
   })
+
+  Array.from(root.querySelectorAll('a, span')).forEach((element) => {
+    if (element.nextSibling?.nodeType === 1) element.after(' ')
+  })
+  for (const [selector, attribute] of [
+    ['a', 'href'],
+    ['img', 'src'],
+  ]) {
+    Array.from(root.querySelectorAll(selector)).forEach((element) => {
+      const value = element.getAttribute(attribute)
+      if (value?.startsWith('/')) {
+        element.setAttribute(attribute, new URL(value, profile.siteUrl).href)
+      }
+    })
+  }
 
   return turndown.turndown(root.innerHTML).trim()
 }
