@@ -281,8 +281,9 @@ pre[class*='language-'] {
   inset: 0;
   animation: farside-pan 2s linear -1s infinite;
 }
-.farside-track[data-fps='23'] {
-  animation-timing-function: steps(46);
+.farside-track[data-stutter='true'] {
+  animation-duration: 4s;
+  animation-timing-function: var(--stutter);
 }
 .farside-track[data-playing='false'] {
   animation-play-state: paused;

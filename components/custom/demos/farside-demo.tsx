@@ -1,7 +1,10 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useState, useSyncExternalStore } from 'react'
+import { stutterEasing } from '@/lib/stutter'
+import { type CSSProperties, useState, useSyncExternalStore } from 'react'
+
+const stutterStyle = { '--stutter': stutterEasing } as CSSProperties
 
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
@@ -12,8 +15,8 @@ function subscribe(onChange: () => void) {
 }
 
 const screens = [
-  { name: 'Farside', fps: 119 },
-  { name: "Apple's app", fps: 23 },
+  { name: 'Farside', fps: 119, stutters: false },
+  { name: "Apple's app", fps: 23, stutters: true },
 ]
 
 export function FarsideDemo() {
@@ -29,12 +32,16 @@ export function FarsideDemo() {
   return (
     <div className="p-4 sm:p-5">
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
-        {screens.map(({ name, fps }) => (
+        {screens.map(({ name, fps, stutters }) => (
           <div key={name} className="min-w-0">
-            <div className="farside-screen" aria-hidden="true">
+            <div
+              className="farside-screen"
+              style={stutterStyle}
+              aria-hidden="true"
+            >
               <div
                 className="farside-track"
-                data-fps={fps}
+                data-stutter={stutters}
                 data-playing={playing}
               >
                 <div className="farside-moon" />
