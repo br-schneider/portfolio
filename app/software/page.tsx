@@ -9,7 +9,6 @@ import { SelfPingDemo } from '@/components/custom/demos/selfping-demo'
 import { ProjectStat } from '@/components/custom/project-stat'
 import { SimpleLayout } from '@/components/tailwind/simple-layout'
 import { personalProjects } from '@/lib/profile'
-import { getSelfPingArr } from '@/lib/selfping-arr'
 
 export const revalidate = 86400
 
@@ -58,14 +57,6 @@ async function getLifetimeDownloads() {
   }
 }
 
-function compact(value: number, options?: Intl.NumberFormatOptions) {
-  return value.toLocaleString('en-US', {
-    notation: 'compact',
-    maximumFractionDigits: 1,
-    ...options,
-  })
-}
-
 export const metadata: Metadata = {
   title: 'Personal Software',
   description:
@@ -73,20 +64,14 @@ export const metadata: Metadata = {
 }
 
 export default async function Projects() {
-  const [lifetimeDownloads, selfPingArr] = await Promise.all([
-    getLifetimeDownloads(),
-    getSelfPingArr(),
-  ])
-  const stats = new Map<string, { value: string; label: string }>()
-  if (selfPingArr !== null) {
-    stats.set('SelfPing', {
-      value: compact(selfPingArr, { style: 'currency', currency: 'USD' }),
-      label: 'ARR',
-    })
-  }
+  const lifetimeDownloads = await getLifetimeDownloads()
+  const stats = new Map([['SelfPing', { value: '$1.4K', label: 'ARR' }]])
   if (lifetimeDownloads !== null) {
     stats.set('nextjs-nav-guard', {
-      value: compact(lifetimeDownloads),
+      value: lifetimeDownloads.toLocaleString('en-US', {
+        notation: 'compact',
+        maximumFractionDigits: 1,
+      }),
       label: 'Downloads',
     })
   }
