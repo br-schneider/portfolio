@@ -8,6 +8,9 @@ const mdxOptions = {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
+  outputFileTracingExcludes: {
+    '/photography': ['./public/drone/**/*'],
+  },
   experimental: {
     // Enable filesystem caching for `next dev`
     turbopackFileSystemCacheForDev: true,
