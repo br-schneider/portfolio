@@ -1,10 +1,10 @@
 import { Polaroid } from '@/components/custom/polaroid'
 import SocialIconsRow from '@/components/custom/social-icons-row'
 import { Container } from '@/components/tailwind/container'
-import blackTieImage from '@/images/about/black-tie.jpg'
 import boImage from '@/images/about/bo.jpg'
 import golfImage from '@/images/about/golf.jpg'
 import wakeboardingImage from '@/images/about/wakeboarding.jpg'
+import weddingImage from '@/images/about/wedding.jpg'
 import portraitImage from '@/images/portrait.jpg'
 import { handwriting } from '@/lib/fonts'
 import { profile, profileDescription } from '@/lib/profile'
@@ -32,8 +32,8 @@ const snapshots = [
     position: 'translate-y-3 sm:-translate-y-2',
   },
   {
-    src: blackTieImage,
-    alt: `${profile.givenName} in a tuxedo and sunglasses, next to Maddie in a red dress by a lake`,
+    src: weddingImage,
+    alt: `${profile.givenName} in a tuxedo and Maddie in her wedding dress, smiling at each other behind a table of flowers`,
     caption: 'Maddie',
     tilt: '-1.5deg',
     position: 'sm:translate-y-3',
