@@ -13,6 +13,7 @@ const { values } = parseArgs({
     url: { type: 'string' },
   },
 })
+const crop = { x: 40, y: 0, width: 720, height: 378 }
 const url = new URL(values.url ?? 'http://localhost:3000')
 
 if (!['http:', 'https:'].includes(url.protocol)) {
@@ -73,7 +74,7 @@ try {
   browser = await chromium.launch()
   const page = await browser.newPage({
     viewport: { width: 800, height: 420 },
-    deviceScaleFactor: 3,
+    deviceScaleFactor: 2400 / crop.width,
     colorScheme: 'light',
     reducedMotion: 'reduce',
   })
@@ -89,7 +90,16 @@ try {
   await page.addStyleTag({
     content: 'nextjs-portal { display: none !important; }',
   })
-  const image = await page.screenshot({ animations: 'disabled' })
+  const articles = await page
+    .getByRole('heading', { name: 'Articles', exact: true })
+    .locator('xpath=ancestor::section[1]')
+    .boundingBox()
+  if (!articles || articles.y <= crop.y + crop.height) {
+    throw new Error(
+      'The Articles card would show in the preview. Adjust the crop.',
+    )
+  }
+  const image = await page.screenshot({ animations: 'disabled', clip: crop })
   const desktop = join(homedir(), 'Desktop')
   await mkdir(desktop, { recursive: true })
   const outputs = [
