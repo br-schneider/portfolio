@@ -52,6 +52,10 @@ export default async function Home() {
         </div>
 
         <div className="mt-14">
+          <Resume />
+        </div>
+
+        <div className="mt-6">
           <SoftwareList />
         </div>
 
@@ -75,10 +79,6 @@ export default async function Home() {
               ))}
             </div>
           </Tray>
-        </div>
-
-        <div className="mt-6">
-          <Resume />
         </div>
       </div>
     </Container>
