@@ -128,7 +128,7 @@ export const personalProjects: {
 }[] = [
   {
     name: 'Farside',
-    tagline: 'Mac screen sharing that holds up on bad Wi-Fi',
+    tagline: 'Mac screen sharing for bad Wi-Fi',
     released: '2026-12-29',
     description:
       "I use Apple's Screen Sharing app every day to get into my Mac mini, and it falls apart when Wi-Fi drops packets. So I built my own, partly in Blood. At 2% packet loss it runs at about 119 frames per second, compared to about 23 for Apple's app. It is an early version, but it is free and open source.",
@@ -137,7 +137,7 @@ export const personalProjects: {
   },
   {
     name: 'nextjs-nav-guard',
-    tagline: 'Keeps people from leaving with unsaved changes',
+    tagline: 'Protects unsaved changes',
     description:
       'The original next-navigation-guard package was abandoned and broke on newer versions of Next.js. I forked it, fixed the runtime crashes, removed the deprecated Pages Router support, and have been maintaining it since. It gives you a simple hook to prevent users from navigating away from unsaved changes.',
     href: 'https://nextjs-nav-guard.vercel.app/',
@@ -145,7 +145,7 @@ export const personalProjects: {
   },
   {
     name: 'SelfPing',
-    tagline: 'A simple API for texting yourself',
+    tagline: 'Text yourself with an API',
     description:
       'For a variety of reasons, I needed to be able to text myself via api. I found it annoyingly difficult to find a quick and easy solution. Here is a simple app that allows you to text yourself via api. It is cost effective and easy to use.',
     href: 'https://try.selfping.com/GWujuwd',

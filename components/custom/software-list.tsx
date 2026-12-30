@@ -34,13 +34,14 @@ export async function SoftwareList() {
                 <h3 className="text-foreground text-sm/5 font-medium">
                   {name}
                 </h3>
-                <p className="text-muted-foreground col-span-2 text-sm/5 text-pretty sm:col-span-1">
+                <p className="text-muted-foreground col-span-2 text-sm/5 text-pretty min-[375px]:col-span-1">
                   {tagline}
                 </p>
                 {stat && (
                   <ProjectStat
                     {...stat}
-                    className="col-start-2 row-start-1 justify-self-end sm:row-end-3"
+                    compact
+                    className="col-start-2 row-start-1 justify-self-end min-[375px]:row-end-3"
                   />
                 )}
               </Link>

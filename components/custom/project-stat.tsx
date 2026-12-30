@@ -3,6 +3,7 @@
 import { type ProjectStatDetails } from '@/lib/project-stats'
 import { cn } from '@/lib/utils'
 import { useInView } from 'framer-motion'
+import { Download } from 'lucide-react'
 import { useRef } from 'react'
 
 const digits = Array.from({ length: 10 }, (_, digit) => digit)
@@ -10,8 +11,9 @@ const digits = Array.from({ length: 10 }, (_, digit) => digit)
 export function ProjectStat({
   value,
   label,
+  compact,
   className,
-}: ProjectStatDetails & { className?: string }) {
+}: ProjectStatDetails & { compact?: boolean; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
   const inView = useInView(ref, { once: true, amount: 1 })
 
@@ -26,7 +28,11 @@ export function ProjectStat({
       <span className="sr-only">{value ? `${value} ${label}` : label}</span>
       {value && (
         <span aria-hidden="true" className="text-muted-foreground px-1.5">
-          {label}
+          {compact && label === 'Downloads' ? (
+            <Download className="size-3" />
+          ) : (
+            label
+          )}
         </span>
       )}
       <span
